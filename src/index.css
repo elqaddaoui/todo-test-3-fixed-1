@@ -1,0 +1,850 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   LIGHT MODE — UNCHANGED
+   ============================================================ */
+:root{
+  --background:0 0% 100%;
+  --foreground:222 22% 10%;
+  --card:0 0% 100%;
+  --card-foreground:222 22% 10%;
+  --primary:222 47% 11%;
+  --primary-foreground:0 0% 100%;
+  --secondary:220 15% 96%;
+  --secondary-foreground:222 22% 10%;
+  --muted:220 14% 96%;
+  --muted-foreground:220 8% 46%;
+  --accent:220 14% 96%;
+  --accent-foreground:222 22% 10%;
+  --destructive:0 72% 51%;
+  --destructive-foreground:0 0% 100%;
+  --border:220 13% 91%;
+  --input:220 13% 91%;
+  --ring:222 47% 11%;
+  --selected-bg:238 100% 98%;
+  --selected-border:238 84% 67%;
+
+  /* Layered dark surfaces — unused in light mode but kept consistent */
+  --surface-1: 0 0% 100%;
+  --surface-2: 220 15% 98%;
+  --surface-3: 220 15% 96%;
+  --surface-hover: 220 14% 94%;
+  --surface-selected: 238 100% 97%;
+  --text-primary: 222 22% 10%;
+  --text-secondary: 222 14% 28%;
+  --text-muted: 220 8% 46%;
+  --border-soft: 220 13% 91%;
+  --border-strong: 220 13% 85%;
+  --divider: 220 13% 93%;
+  --focus: 222 47% 50%;
+
+  --shadow-sm: 0 1px 2px rgba(15,23,42,.06);
+  --shadow-md: 0 6px 18px rgba(15,23,42,.08);
+  --shadow-lg: 0 14px 32px rgba(15,23,42,.10);
+  --shadow-elev: 0 1px 0 rgba(15,23,42,.04), 0 1px 2px rgba(15,23,42,.06);
+}
+
+/* ============================================================
+   DARK MODE — PREMIUM, DESIGNED-FIRST DARK SYSTEM
+   Inspired by Linear, Notion Calendar, Arc, Raycast, Vercel
+   ============================================================ */
+.dark{
+  /* Core scaffolding — translated to HSL for tailwind's hsl(var(...)) consumption */
+  /* #111317 ≈ 220 13% 8%   – App background          */
+  /* #171A20 ≈ 220 13% 11%  – Main panels             */
+  /* #1D2128 ≈ 222 14% 14%  – Cards                   */
+  /* #232832 ≈ 222 14% 17%  – Elevated cards          */
+  /* #2B313C ≈ 220 14% 20%  – Hover                   */
+  /* #303848 ≈ 222 18% 24%  – Selected                */
+
+  --background: 220 13% 8%;
+  --foreground: 220 20% 96%;
+  --card: 222 14% 11%;
+  --card-foreground: 220 20% 96%;
+  --primary: 220 20% 95%;
+  --primary-foreground: 222 18% 10%;
+  --secondary: 222 14% 14%;
+  --secondary-foreground: 220 14% 92%;
+  --muted: 222 14% 12%;
+  --muted-foreground: 220 12% 64%;
+  --accent: 222 14% 17%;
+  --accent-foreground: 220 14% 92%;
+  --destructive: 0 62% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 222 14% 16%;
+  --input: 222 14% 18%;
+  --ring: 218 100% 66%;
+  --selected-bg: 222 18% 18%;
+  --selected-border: 218 100% 66%;
+
+  /* Layered surface system — never use pure black */
+  --surface-1: 220 13% 8%;     /* app background       */
+  --surface-2: 220 13% 11%;    /* main panels          */
+  --surface-3: 222 14% 14%;    /* cards                */
+  --surface-4: 222 14% 17%;    /* elevated cards       */
+  --surface-hover: 220 14% 20%;
+  --surface-selected: 222 18% 22%;
+
+  /* Text hierarchy — premium readability, WCAG AA */
+  --text-primary: 220 20% 96%;   /* #F5F7FA */
+  --text-secondary: 220 18% 81%; /* #C3CBD5 */
+  --text-muted: 220 14% 63%;     /* #8B95A5 */
+
+  /* Borders & dividers — never pure white, never strong */
+  --border-soft: 0 0% 100%;      /* used with /6 opacity */
+  --border-strong: 0 0% 100%;    /* used with /10 opacity */
+  --divider: 0 0% 100%;          /* used with /4 opacity */
+  --focus: 218 100% 66%;         /* #4F8CFF */
+
+  /* Layered shadows — gentle, never heavy */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.25);
+  --shadow-md: 0 6px 18px rgba(0,0,0,.30);
+  --shadow-lg: 0 14px 32px rgba(0,0,0,.35);
+  --shadow-elev: 0 1px 0 rgba(255,255,255,.03), 0 1px 2px rgba(0,0,0,.30);
+
+  color-scheme: dark;
+}
+
+@layer base{
+  *{border-color:hsl(var(--border))}
+  html,body,#root{@apply h-full}
+  body{
+    @apply bg-[hsl(var(--background))] text-[hsl(var(--foreground))] antialiased;
+    font-family:Inter,system-ui,sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  .dark body{
+    background:
+      radial-gradient(ellipse 1200px 600px at 50% -200px, rgba(79,140,255,.04), transparent 60%),
+      hsl(var(--background));
+  }
+  button{@apply outline-none}
+  input,textarea,select{@apply outline-none}
+  ::selection{ background: hsl(var(--focus) / .35); color: hsl(var(--text-primary)); }
+}
+
+/* ============================================================
+   SCROLLBARS — subtle in dark, never distracting
+   ============================================================ */
+.scrollbar-thin{scrollbar-width:thin}
+.scrollbar-thin::-webkit-scrollbar{width:8px;height:8px}
+.scrollbar-thin::-webkit-scrollbar-thumb{background:rgba(120,120,120,.25);border-radius:9999px}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover{background:rgba(140,140,140,.35)}
+.dark .scrollbar-thin::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08)}
+.dark .scrollbar-thin::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.14)}
+
+/* ============================================================
+   CORE COMPONENT PRIMITIVES
+   ============================================================ */
+.panel{
+  @apply rounded-2xl border bg-[hsl(var(--card))] text-[hsl(var(--card-foreground))];
+  border-color: hsl(var(--border));
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.dark .panel{
+  background: hsl(var(--surface-3));
+  border-color: rgba(255,255,255,.06);
+  box-shadow: var(--shadow-elev);
+}
+
+.soft{@apply bg-[hsl(var(--muted))]}
+
+.btn{
+  @apply inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium;
+  transition: background .18s ease, color .18s ease, border-color .18s ease,
+              box-shadow .18s ease, transform .15s ease, opacity .15s ease;
+  position: relative;
+}
+.btn:active{ transform: translateY(0.5px) }
+.btn:focus-visible{
+  outline: none;
+  box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--focus) / .55);
+}
+
+.btn-primary{
+  @apply bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))];
+}
+.btn-primary:hover{ opacity:.92; transform: translateY(-0.5px); }
+
+.dark .btn-primary{
+  background: linear-gradient(180deg, hsl(218 100% 70%), hsl(218 95% 60%));
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.18),
+    0 1px 2px rgba(0,0,0,.40);
+}
+.dark .btn-primary:hover{
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.22),
+    0 6px 18px rgba(79,140,255,.28);
+  opacity: 1;
+}
+
+.btn-secondary{
+  @apply bg-[hsl(var(--secondary))];
+}
+.btn-secondary:hover{ background: hsl(var(--accent)); }
+.dark .btn-secondary{
+  background: hsl(var(--surface-3));
+  color: hsl(var(--text-primary));
+  border: 1px solid rgba(255,255,255,.05);
+}
+.dark .btn-secondary:hover{
+  background: hsl(var(--surface-hover));
+  border-color: rgba(255,255,255,.08);
+}
+
+.btn-ghost{
+  background: transparent;
+  color: hsl(var(--text-secondary));
+}
+.btn-ghost:hover{ background: hsl(var(--accent)); color: hsl(var(--text-primary)); }
+.dark .btn-ghost{ color: hsl(var(--text-secondary)); }
+.dark .btn-ghost:hover{
+  background: hsl(var(--surface-hover));
+  color: hsl(var(--text-primary));
+}
+
+.input{
+  @apply h-10 w-full rounded-xl border bg-transparent px-3 text-sm;
+  border-color: hsl(var(--input));
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.input:focus{
+  border-color: hsl(var(--focus) / .8);
+  box-shadow: 0 0 0 3px hsl(var(--focus) / .18);
+}
+.dark .input{
+  background: hsl(var(--surface-3));
+  border-color: rgba(255,255,255,.06);
+  color: hsl(var(--text-primary));
+  box-shadow: inset 0 1px 0 rgba(0,0,0,.20);
+}
+.dark .input::placeholder{ color: hsl(var(--text-muted)); }
+.dark .input:focus{
+  background: hsl(var(--surface-4));
+  border-color: hsl(var(--focus) / .65);
+  box-shadow:
+    inset 0 1px 0 rgba(0,0,0,.20),
+    0 0 0 3px hsl(var(--focus) / .22);
+}
+
+/* ============================================================
+   BADGES
+   ============================================================ */
+.badge{
+  @apply inline-flex items-center rounded-lg text-[11px] font-medium;
+  padding: 4px 10px;
+  gap: 6px;
+  transition: background .15s ease;
+}
+.dark .badge.bg-black\/5{ background: rgba(255,255,255,.05) !important; }
+.dark .badge.bg-white\/5{ background: rgba(255,255,255,.05) !important; }
+
+/* ============================================================
+   SIDEBAR — project items + nav items, premium dark depth
+   ============================================================ */
+.project-item{
+  @apply relative flex items-center gap-2 rounded-xl px-3 py-2 text-sm;
+  transition: background .18s ease, transform .15s ease, box-shadow .2s ease, color .15s ease;
+  color: hsl(var(--text-secondary));
+}
+.project-item .project-dot{
+  @apply h-2 w-2 rounded-full shrink-0;
+  box-shadow: 0 0 0 3px hsl(var(--card));
+}
+.project-item:hover{
+  background: hsl(var(--accent));
+  transform: translateX(2px);
+  color: hsl(var(--text-primary));
+}
+.dark .project-item:hover{
+  background: hsl(var(--surface-hover));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
+}
+.project-item.is-active{
+  background: hsl(var(--accent));
+  font-weight: 600;
+  color: hsl(var(--text-primary));
+  box-shadow: inset 2px 0 0 0 var(--project-color, hsl(var(--ring)));
+}
+.dark .project-item.is-active{
+  background: hsl(var(--surface-selected));
+  box-shadow:
+    inset 2px 0 0 0 var(--project-color, hsl(var(--focus))),
+    inset 0 0 0 1px rgba(255,255,255,.04),
+    0 1px 2px rgba(0,0,0,.20);
+}
+.project-item.is-active .project-icon{ transform: scale(1.05); }
+
+.nav-item{
+  @apply flex items-center gap-3 rounded-xl px-3 py-2 text-sm;
+  transition: background .18s ease, color .15s ease, box-shadow .2s ease;
+  color: hsl(var(--text-secondary));
+}
+.nav-item:hover{
+  background: hsl(var(--accent) / .6);
+  color: hsl(var(--text-primary));
+}
+.dark .nav-item:hover{
+  background: hsl(var(--surface-hover) / .8);
+  color: hsl(var(--text-primary));
+}
+.nav-item.is-active{
+  background: hsl(var(--accent));
+  font-weight: 500;
+  color: hsl(var(--text-primary));
+}
+.dark .nav-item.is-active{
+  background: hsl(var(--surface-selected));
+  color: hsl(var(--text-primary));
+  box-shadow:
+    inset 2px 0 0 0 hsl(var(--focus)),
+    inset 0 0 0 1px rgba(255,255,255,.04),
+    0 1px 2px rgba(0,0,0,.18);
+}
+
+/* ============================================================
+   TASK ROW — selected state (Linear-style)
+   ============================================================ */
+.task-row{
+  @apply relative;
+  transition: background .18s ease, border-color .18s ease,
+              box-shadow .2s ease, transform .15s ease;
+}
+.task-row:hover{
+  background: hsl(var(--accent) / .35);
+  transform: translateY(-0.5px);
+}
+.dark .task-row:hover{
+  background: hsl(var(--surface-4));
+  border-color: rgba(255,255,255,.08);
+  box-shadow: var(--shadow-sm);
+}
+.task-row.is-selected{
+  background: hsl(var(--selected-bg));
+  border-color: hsl(var(--selected-border) / .5);
+  box-shadow:
+    0 0 0 1px hsl(var(--selected-border) / .35),
+    0 0 24px -6px hsl(var(--selected-border) / .35),
+    inset 3px 0 0 0 hsl(var(--selected-border));
+}
+.dark .task-row.is-selected{
+  background: hsl(var(--surface-selected));
+  border-color: hsl(var(--focus) / .35);
+  box-shadow:
+    0 0 0 1px hsl(var(--focus) / .35),
+    0 0 28px -6px hsl(var(--focus) / .25),
+    inset 3px 0 0 0 hsl(var(--focus));
+}
+.task-row.is-selected::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius: inherit;
+  pointer-events:none;
+  background: linear-gradient(135deg, hsl(var(--selected-border) / .04), transparent 60%);
+}
+
+/* ============================================================
+   TOPBAR — transparent + backdrop blur
+   ============================================================ */
+.topbar{
+  @apply h-12 px-3 flex items-center gap-2;
+  border-bottom: 1px solid hsl(var(--border));
+  background: hsl(var(--background) / .8);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+.dark .topbar{
+  background: hsl(var(--surface-1) / .72);
+  border-bottom-color: rgba(255,255,255,.05);
+}
+
+/* ============================================================
+   EMPTY STATES
+   ============================================================ */
+.empty-state{
+  @apply panel p-10 text-center flex flex-col items-center;
+}
+.empty-illustration{
+  position: relative;
+  width: 88px;
+  height: 88px;
+  margin-bottom: 14px;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 30% 30%, hsl(var(--selected-border) / .18), transparent 60%),
+    radial-gradient(circle at 70% 70%, hsl(var(--selected-border) / .10), transparent 60%),
+    hsl(var(--muted));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.empty-illustration svg{ width: 36px; height: 36px; color: hsl(var(--selected-border)); }
+.empty-illustration::after{
+  content:'';
+  position:absolute;
+  inset:-6px;
+  border-radius: 28px;
+  border: 1px dashed hsl(var(--border));
+  opacity: .8;
+}
+.dark .empty-illustration{
+  background:
+    radial-gradient(circle at 30% 30%, hsl(var(--focus) / .22), transparent 60%),
+    radial-gradient(circle at 70% 70%, hsl(var(--focus) / .12), transparent 60%),
+    hsl(var(--surface-4));
+}
+.dark .empty-illustration svg{ color: hsl(var(--focus)); }
+.dark .empty-illustration::after{ border-color: rgba(255,255,255,.08); }
+
+.kanban-empty{
+  border: 2px dashed hsl(var(--border));
+  border-radius: 16px;
+  padding: 24px 16px;
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
+  text-align: center;
+  transition: background .18s, border-color .18s;
+}
+.kanban-empty:hover{
+  border-color: hsl(var(--selected-border) / .6);
+  background: hsl(var(--selected-border) / .04);
+}
+.dark .kanban-empty{ border-color: rgba(255,255,255,.08); }
+.dark .kanban-empty:hover{
+  border-color: hsl(var(--focus) / .45);
+  background: hsl(var(--focus) / .06);
+}
+
+/* ============================================================
+   SIDEBAR SEARCH — premium input
+   ============================================================ */
+.sidebar-search{
+  @apply mx-3 mt-3 flex items-center gap-2 rounded-xl border bg-transparent px-3 text-sm;
+  color: hsl(var(--text-muted));
+  height: 38px;
+  width: calc(100% - 1.5rem);
+  min-width: 0;
+  border-color: hsl(var(--input));
+  transition: background .18s, border-color .18s, box-shadow .18s;
+}
+.sidebar-search:hover{
+  background: hsl(var(--accent) / .5);
+  color: hsl(var(--text-secondary));
+}
+.dark .sidebar-search{
+  background: hsl(var(--surface-3));
+  border-color: rgba(255,255,255,.06);
+  box-shadow: inset 0 1px 0 rgba(0,0,0,.20);
+}
+.dark .sidebar-search:hover{
+  background: hsl(var(--surface-4));
+  border-color: rgba(255,255,255,.10);
+}
+.sidebar-search .sidebar-search-label{
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+.sidebar-search .sidebar-search-kbd{
+  flex: 0 0 auto;
+  font-size: 10px;
+  border-radius: 6px;
+  padding: 2px 6px;
+  background: hsl(var(--muted));
+  color: hsl(var(--text-muted));
+}
+.dark .sidebar-search .sidebar-search-kbd{
+  background: rgba(255,255,255,.06);
+  color: hsl(var(--text-secondary));
+}
+
+/* ============================================================
+   COMMAND PALETTE / POPUP
+   ============================================================ */
+.popup-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.32);
+  z-index: 40;
+  backdrop-filter: blur(2px);
+}
+.dark .popup-overlay{ background: rgba(0,0,0,.55); }
+
+.popup-shell{
+  position: fixed;
+  z-index: 50;
+  left: 12px;
+  right: 12px;
+  top: max(16px, env(safe-area-inset-top));
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 32px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.dark .popup-shell{
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255,255,255,.05);
+}
+@media (min-width: 640px){
+  .popup-shell{
+    left: 50%;
+    right: auto;
+    top: 96px;
+    transform: translateX(-50%);
+    width: min(680px, calc(100vw - 32px));
+    max-height: calc(100vh - 128px);
+  }
+}
+.popup-shell-quick{}
+@media (min-width: 640px){
+  .popup-shell-quick{ width: min(620px, calc(100vw - 32px)); }
+}
+.popup-body{
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* ============================================================
+   REACT-BIG-CALENDAR — premium dark calendar overhaul
+   Light mode preserved; dark mode is the focus
+   ============================================================ */
+.rbc-toolbar{ display: none !important }
+
+.rbc-month-view,
+.rbc-time-view,
+.rbc-agenda-view{
+  border: 1px solid hsl(var(--border));
+  border-radius: 16px;
+  overflow: hidden;
+  background: hsl(var(--card));
+}
+.dark .rbc-month-view,
+.dark .rbc-time-view,
+.dark .rbc-agenda-view{
+  background: hsl(var(--surface-2));
+  border-color: rgba(255,255,255,.06);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Default (light) borders */
+.rbc-header,
+.rbc-timeslot-group,
+.rbc-day-bg,
+.rbc-time-content,
+.rbc-month-row,
+.rbc-time-header-content,
+.rbc-time-header.rbc-overflowing,
+.rbc-time-gutter,
+.rbc-time-column,
+.rbc-day-slot,
+.rbc-time-slot{
+  border-color: hsl(var(--border)) !important;
+}
+
+/* ---- DARK GRID: reduce visibility by ~70%, make it feel like a designed surface not Excel ---- */
+.dark .rbc-month-view,
+.dark .rbc-time-view{
+  background: hsl(var(--surface-2));
+}
+.dark .rbc-time-content{
+  border-top: 1px solid rgba(255,255,255,.06) !important;
+}
+.dark .rbc-time-content > * + * > *{
+  border-left-color: rgba(255,255,255,.04) !important;  /* vertical day separators — very subtle */
+}
+.dark .rbc-timeslot-group{
+  border-bottom: 1px solid rgba(255,255,255,.05) !important;  /* major hour separator */
+  min-height: 64px;
+}
+.dark .rbc-time-slot{
+  border-top: 1px solid rgba(255,255,255,.025) !important; /* minor 30-min separator — almost invisible */
+}
+.dark .rbc-day-bg + .rbc-day-bg{
+  border-left: 1px solid rgba(255,255,255,.04) !important;
+}
+.dark .rbc-month-row + .rbc-month-row{
+  border-top: 1px solid rgba(255,255,255,.05) !important;
+}
+.dark .rbc-month-row{ overflow: visible; }
+.dark .rbc-day-bg{ background: transparent; }
+.dark .rbc-off-range-bg{
+  background: rgba(255,255,255,.015) !important;
+}
+.rbc-off-range-bg{ background: rgba(128,128,128,.06) }
+
+/* ---- DAY HEADERS — better hierarchy ---- */
+.rbc-header{
+  padding: 12px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: hsl(var(--muted-foreground));
+  border-bottom: 1px solid hsl(var(--border));
+}
+.dark .rbc-header{
+  color: hsl(var(--text-secondary));
+  background: hsl(var(--surface-2));
+  border-bottom: 1px solid rgba(255,255,255,.06) !important;
+  font-weight: 500;
+}
+.dark .rbc-header + .rbc-header{
+  border-left: 1px solid rgba(255,255,255,.04) !important;
+}
+.dark .rbc-month-header{
+  background: hsl(var(--surface-2));
+  border-bottom: 1px solid rgba(255,255,255,.06) !important;
+}
+.dark .rbc-time-header{
+  background: hsl(var(--surface-2));
+  border-bottom: 1px solid rgba(255,255,255,.06) !important;
+}
+.rbc-time-header-content{
+  border-left-color: hsl(var(--border)) !important;
+}
+.dark .rbc-time-header-content{
+  border-left-color: rgba(255,255,255,.06) !important;
+}
+
+/* Date cell text in month view */
+.rbc-date-cell{
+  padding: 6px 8px;
+  text-align: right;
+  font-size: 12px;
+  color: hsl(var(--muted-foreground));
+}
+.dark .rbc-date-cell{ color: hsl(var(--text-secondary)); }
+.rbc-date-cell.rbc-now > a{ font-weight: 700; color: hsl(var(--foreground)); }
+.dark .rbc-date-cell.rbc-now > a{ color: hsl(var(--focus)); }
+
+/* ---- TIME LABELS — muted, smaller, less attention ---- */
+.rbc-label,
+.rbc-time-gutter .rbc-timeslot-group{
+  font-size: 10.5px;
+  font-weight: 500;
+  color: hsl(var(--muted-foreground));
+}
+.dark .rbc-time-gutter,
+.dark .rbc-label{
+  color: hsl(var(--text-muted)) !important;
+  font-weight: 500;
+}
+.dark .rbc-time-gutter{
+  background: hsl(var(--surface-2));
+  border-right: 1px solid rgba(255,255,255,.05) !important;
+}
+.rbc-time-gutter .rbc-time-slot{ border-top: none !important; }
+
+/* ---- TODAY — soft tint instead of strong block ---- */
+.rbc-today{ background: rgba(99,102,241,.06) }
+.dark .rbc-today{
+  background:
+    linear-gradient(180deg, rgba(79,140,255,.045), rgba(79,140,255,.02)) !important;
+  position: relative;
+}
+
+/* ---- EVENTS — elevated, rounded, soft shadow ---- */
+.rbc-event{
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 4px 8px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  box-shadow: 0 1px 2px rgba(15,23,42,.08) !important;
+  transition: transform .15s ease, box-shadow .2s ease, filter .15s ease !important;
+}
+.rbc-event:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(15,23,42,.14) !important;
+  filter: brightness(1.02);
+}
+.dark .rbc-event{
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.04) inset,
+    0 1px 2px rgba(0,0,0,.30) !important;
+  color: hsl(var(--text-primary)) !important;
+}
+.dark .rbc-event:hover{
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.06) inset,
+    0 6px 18px rgba(0,0,0,.40) !important;
+  filter: brightness(1.10);
+}
+.rbc-event.rbc-selected{
+  box-shadow: 0 0 0 2px hsl(var(--focus) / .5), 0 4px 12px rgba(0,0,0,.18) !important;
+}
+
+/* ---- CURRENT TIME INDICATOR — modern, with glow + dot ---- */
+.rbc-current-time-indicator{
+  background: hsl(0 80% 60%);
+  height: 1.5px;
+  position: relative;
+  z-index: 3;
+  box-shadow: 0 0 8px hsl(0 80% 60% / .35);
+}
+.dark .rbc-current-time-indicator{
+  background: hsl(0 85% 62%);
+  box-shadow: 0 0 10px hsl(0 85% 62% / .5);
+}
+.rbc-current-time-indicator::before{
+  content:'';
+  position: absolute;
+  left: -5px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: hsl(0 80% 60%);
+  transform: translateY(-50%);
+  box-shadow: 0 0 0 3px hsl(var(--background)), 0 0 10px hsl(0 80% 60% / .55);
+}
+.dark .rbc-current-time-indicator::before{
+  background: hsl(0 85% 62%);
+  box-shadow: 0 0 0 3px hsl(var(--surface-2)), 0 0 12px hsl(0 85% 62% / .65);
+}
+
+/* All-day row */
+.rbc-allday-cell{ min-height: 30px; }
+.dark .rbc-allday-cell{
+  background: hsl(var(--surface-2));
+  border-bottom: 1px solid rgba(255,255,255,.05) !important;
+}
+
+/* Agenda view */
+.rbc-agenda-table{ font-size: 13px; }
+.dark .rbc-agenda-table thead > tr > th{
+  background: hsl(var(--surface-2));
+  color: hsl(var(--text-secondary));
+  border-bottom: 1px solid rgba(255,255,255,.06) !important;
+}
+.dark .rbc-agenda-table tbody > tr > td{
+  border-color: rgba(255,255,255,.04) !important;
+  color: hsl(var(--text-primary));
+}
+.dark .rbc-agenda-empty{ color: hsl(var(--text-muted)); }
+
+/* Show-more in month view */
+.rbc-show-more{
+  color: hsl(var(--focus));
+  font-weight: 600;
+  background: transparent;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+.dark .rbc-show-more:hover{ background: hsl(var(--focus) / .12); }
+
+/* ============================================================
+   PROSE LINE-HEIGHT / TYPOGRAPHY in dark
+   ============================================================ */
+.dark .text-zinc-500{ color: hsl(var(--text-muted)) !important; }
+.dark .text-zinc-400{ color: hsl(var(--text-muted)) !important; }
+.dark .text-zinc-600{ color: hsl(var(--text-secondary)) !important; }
+.dark .text-zinc-700{ color: hsl(var(--text-secondary)) !important; }
+
+/* Convert generic gray containers to layered surfaces */
+.dark .bg-zinc-50{ background: hsl(var(--surface-3)) !important; }
+.dark .bg-zinc-100{ background: hsl(var(--surface-3)) !important; }
+.dark .bg-zinc-200{ background: hsl(var(--surface-4)) !important; }
+.dark .bg-zinc-700{ background: hsl(var(--surface-hover)) !important; }
+.dark .bg-zinc-800{ background: hsl(var(--surface-3)) !important; }
+.dark .bg-zinc-900{ background: hsl(var(--surface-2)) !important; }
+.dark .hover\:bg-zinc-100:hover{ background: hsl(var(--surface-hover)) !important; }
+.dark .hover\:bg-zinc-800:hover{ background: hsl(var(--surface-hover)) !important; }
+
+/* The Orbit logo bubble (bg-black dark:bg-white) – keep contrast premium */
+.dark .bg-black{ background: hsl(var(--surface-4)) !important; color: hsl(var(--text-primary)) !important; }
+
+/* Sidebar / panel container borders */
+.dark .border-r,
+.dark .border-l,
+.dark .border-b,
+.dark .border-t,
+.dark .border{
+  border-color: rgba(255,255,255,.06);
+}
+
+/* ============================================================
+   FLOW CANVAS — dark surface
+   ============================================================ */
+.dark .flow-canvas-bg{
+  background:
+    radial-gradient(circle at 20% 10%, rgba(79,140,255,.05), transparent 50%),
+    hsl(var(--surface-2));
+}
+
+/* Subtle dotted background for canvas */
+.flow-canvas-grid{
+  background-image: radial-gradient(rgba(120,120,120,.20) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: 0 0;
+}
+.dark .flow-canvas-grid{
+  background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px);
+}
+
+/* ============================================================
+   ANIMATIONS / TRANSITIONS — global helpers
+   ============================================================ */
+.transition,
+.transition-all{ transition-duration: 180ms !important; transition-timing-function: cubic-bezier(.4,0,.2,1) !important; }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation: none !important; transition: none !important; }
+}
+
+/* ============================================================
+   FOCUS RINGS — accessible & on-brand
+   ============================================================ */
+:where(button, a, input, select, textarea):focus-visible{
+  outline: none;
+  box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--focus) / .5);
+  border-radius: 10px;
+}
+
+/* ============================================================
+   ALL TASKS quick-link in sidebar — premium accent
+   ============================================================ */
+.all-tasks-link{
+  @apply mx-3 mt-2 flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-sm;
+  background: linear-gradient(135deg, hsl(var(--focus) / .14), hsl(var(--focus) / .06));
+  border: 1px solid hsl(var(--focus) / .25);
+  color: hsl(var(--text-primary));
+  transition: background .18s ease, transform .15s ease, box-shadow .2s ease;
+}
+.all-tasks-link:hover{
+  background: linear-gradient(135deg, hsl(var(--focus) / .22), hsl(var(--focus) / .10));
+  transform: translateY(-0.5px);
+  box-shadow: 0 4px 14px hsl(var(--focus) / .18);
+}
+.dark .all-tasks-link{
+  background: linear-gradient(135deg, hsl(var(--focus) / .18), hsl(var(--focus) / .06));
+  border-color: hsl(var(--focus) / .30);
+}
+.dark .all-tasks-link:hover{
+  background: linear-gradient(135deg, hsl(var(--focus) / .28), hsl(var(--focus) / .12));
+}
+.all-tasks-link .all-tasks-count{
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: hsl(var(--focus) / .22);
+  color: hsl(var(--focus));
+}
+.dark .all-tasks-link .all-tasks-count{
+  background: hsl(var(--focus) / .25);
+  color: #cfe1ff;
+}
